@@ -4,7 +4,6 @@ import ReportePanel, { CabeceraUnidad } from '../../components/reportes/ReporteP
 import { useReporte } from '../../hooks/useReporte'
 import { agrupar } from '../../utils/format'
 
-// Reporte 8: unidades que deben revisar turnos (algun turno por debajo del 80 %)
 export default function RevisarTurnosPage() {
   const [filtro, setFiltro] = useState(FILTRO_VACIO)
   const { datos, cargando, error, generar } = useReporte('revisar-turnos')

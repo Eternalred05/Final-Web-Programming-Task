@@ -418,7 +418,6 @@ img {
   border: 0;
 }
 
-/* ---------- Menus desplegables ---------- */
 .app-nav {
   align-items: center;
   gap: 0.4rem;
@@ -462,7 +461,6 @@ img {
   color: var(--color-primary);
 }
 
-/* ---------- Botones y mensajes ---------- */
 .btn-sm {
   padding: 0.25rem 0.9rem;
   font-size: 0.85rem;
@@ -503,7 +501,6 @@ img {
   color: var(--color-text-secondary);
 }
 
-/* ---------- Reportes ---------- */
 .report-group {
   display: flex;
   flex-direction: column;

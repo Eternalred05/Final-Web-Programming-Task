@@ -12,7 +12,6 @@ function Dato({ etiqueta, valor }) {
   )
 }
 
-// Reporte 7: resumen del proceso
 export default function ResumenProcesoPage() {
   const [filtro, setFiltro] = useState(FILTRO_VACIO)
   const { datos, cargando, error, generar } = useReporte('resumen-proceso')

@@ -1,125 +1,86 @@
-# Mi Hospital — Hospital Management System
+# Hospital Management System
 
-A web application to manage hospitals, departments, units, doctors, patients, shifts, and consultation
-reports. It is the web version of the Java project: same reports and business rules.
+Web version of our hospital project from the Java course: patients, doctors, units, shifts and the
+reports from the assignment. The frontend is React with Vite, the backend is Express with TypeScript and
+the data lives in PostgreSQL.
 
-- **Frontend:** React 19 + Vite (project root, code in `src/`)
-- **Backend:** Node.js + Express 5 + TypeScript (`server/` folder)
-- **Database:** PostgreSQL (scripts in `SQL Files/`)
-- **Security:** bcrypt-hashed passwords, JWT sessions, Administrator / User roles
+(Versión en español: [README.es.md](README.es.md))
 
----
+## What you need
 
-## 1. Requirements
+- Node.js 20 or newer (we used 22)
+- PostgreSQL 14 or newer (we used 16)
+- psql or pgAdmin to run the SQL scripts
 
-| Tool | Recommended version | Purpose |
-|---|---|---|
-| [Node.js](https://nodejs.org) | 20 or higher (tested with 22) | Run and build the frontend and backend |
-| npm | 10 or higher (bundled with Node) | Install dependencies |
-| [PostgreSQL](https://www.postgresql.org/download/) | 14 or higher (tested with 16) | Database |
-| `psql` or pgAdmin | any | Run the SQL scripts and create the first user |
+## Database
 
-Nothing else is needed to build: TypeScript, Vite, and everything else is installed by `npm install`.
-
----
-
-## 2. Database (PostgreSQL)
-
-### 2.1 Create the database
-
-The name must match `PGDATABASE` in the `.env` file (default: `Gestion-Hospitalaria`).
+Create an empty database. The name has to match `PGDATABASE` in `server/.env`:
 
 ```bash
 psql -U postgres -c 'CREATE DATABASE "Gestion-Hospitalaria";'
 ```
 
-(In pgAdmin: right-click *Databases* → *Create* → *Database…* → name it `Gestion-Hospitalaria`.)
-
-### 2.2 Create the tables, triggers, and functions
-
-Run the scripts **in this order**, against that database:
+Then run the scripts from the `SQL Files` folder, in this order:
 
 ```bash
 psql -U postgres -d Gestion-Hospitalaria -f "SQL Files/GestionHospitalaria.sql"
 psql -U postgres -d Gestion-Hospitalaria -f "SQL Files/Login-GestionHospitalaria.sql"
 ```
 
-1. `GestionHospitalaria.sql`: tables (with `SERIAL` keys), constraints, triggers (minimum patient age,
-   maximum of 10 doctors per unit…), and functions.
-2. `Login-GestionHospitalaria.sql`: the `Usuario` table and two test users.
+The first one creates the tables, triggers and functions. The second one creates the `Usuario` table and
+two test accounts. In pgAdmin you can do the same by opening each file in the Query Tool.
 
-(In pgAdmin: *Query Tool* → open each file → *Execute*.)
+There is also `DatosPrueba.sql`, which fills the database with some hospitals, doctors, patients and shifts
+so the reports have something to show. Only use it for testing.
 
-### 2.3 Sample data (optional)
+## First user
 
-```bash
-psql -U postgres -d Gestion-Hospitalaria -f "SQL Files/DatosPrueba.sql"
-```
+You need at least one administrator or you won't be able to add anything. The login script already creates
+`alex` / `150905` (admin) and `Juan` / `123` (normal user). They are only for testing, so change the
+passwords or delete them before handing the project in.
 
-Loads 3 hospitals, 6 units, 18 doctors, 170 patients, and 11 shifts (one hospital has more than 100
-patients). Useful to see every report with data. **Do not run it on a real database.**
-
-### 2.4 At least one administrator user must exist
-
-Without an administrator, nobody can manage anything. There are three ways to get the first one:
-
-**a) Use the one created by `Login-GestionHospitalaria.sql`** — user `alex`, password `150905`
-(administrator) and `Juan` / `123` (regular user). They are for testing only: **change their passwords**
-from the *Users* screen or delete them.
-
-**b) Create it from `psql`/pgAdmin** (the password is typed in plain text and is hashed automatically
-on first login):
+If you want your own admin, you can insert it from psql:
 
 ```sql
 INSERT INTO Usuario (nombre, usuario, contrasena, admin)
-VALUES ('Full Name', 'admin', 'AStrongPassword1', TRUE);
+VALUES ('Your Name', 'admin', 'SomePassword1', TRUE);
 ```
 
-**c) Create it with the backend script** (the password is stored already hashed and is never saved in
-plain text):
+or use the script in the backend, which saves the password already hashed:
 
 ```bash
 cd server
-npm run create-user -- admin "Full Name" AStrongPassword1 --admin
+npm run create-user -- admin "Your Name" SomePassword1 --admin
 ```
 
-Afterwards, from the application itself (menu **Management → Users**), an administrator can create more
-users, choose their role, change passwords, and delete them.
+Passwords are stored with bcrypt. If one is inserted by hand in plain text, it gets hashed the first time
+that user logs in. To hash all of them at once run `npm run hash-passwords` inside `server`.
 
-> If some passwords are still in plain text (for example the test ones), they can all be hashed at once
-> with `cd server && npm run hash-passwords`. They are also hashed automatically the first time each user
-> logs in.
+Once you are in, admins can create and delete users from Gestión > Usuarios.
 
----
+## Configuration
 
-## 3. Backend configuration
+Inside `server` there is a `.env.example`. If you don't have a `.env` yet, copy it (careful: if you
+already have one, copying over it will erase your settings):
 
 ```bash
-cd server
-cp .env.example .env        # on Windows: copy .env.example .env
+cp .env.example .env
 ```
 
-Edit `server/.env`:
+Then fill it in:
 
-| Variable | Description | Example |
-|---|---|---|
-| `PORT` | API port | `4000` |
-| `CORS_ORIGIN` | URL the frontend is served from | `http://localhost:5173` |
-| `PGHOST`, `PGPORT` | PostgreSQL host and port | `localhost`, `5432` |
-| `PGUSER`, `PGPASSWORD` | PostgreSQL user and password | `postgres`, `your_password` |
-| `PGDATABASE` | Database name | `Gestion-Hospitalaria` |
-| `JWT_SECRET` | Key used to sign sessions. **Use a long, random one** | (32+ characters) |
-| `JWT_EXPIRES_IN` | Session duration | `8h` |
+- `PORT`: port for the API, 4000 by default
+- `CORS_ORIGIN`: where the frontend runs, `http://localhost:5173`
+- `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE`: your PostgreSQL connection
+- `JWT_SECRET`: any long random text, used to sign the sessions
+- `JWT_EXPIRES_IN`: how long a session lasts, for example `8h`
 
-> `server/.env` contains secrets: **do not commit it to a repository or share it.**
+Don't upload this file to a repository, it has your database password. If you edit it while the server is
+running, restart the server so it picks up the change.
 
----
+## Running it
 
-## 4. Run the project (development)
-
-You need **two terminals**.
-
-**Terminal 1 — backend** (http://localhost:4000):
+You need two terminals. In the first one, the backend:
 
 ```bash
 cd server
@@ -127,125 +88,89 @@ npm install
 npm run dev
 ```
 
-It should print `Servidor escuchando en http://localhost:4000`. Check the database connection at
-http://localhost:4000/api/health (it should say `"database":"connected"`).
+It should print `Servidor escuchando en http://localhost:4000`. You can check the database connection at
+http://localhost:4000/api/health, it has to say `connected`.
 
-**Terminal 2 — frontend** (http://localhost:5173):
+In the second one, the frontend, from the project root:
 
 ```bash
-# from the project root folder
 npm install
 npm run dev
 ```
 
 Open http://localhost:5173 and log in.
 
-If the API is not at `http://localhost:4000/api`, create a `.env` file in the root folder with
+If your API is not at `http://localhost:4000/api`, create a `.env` file in the project root with
 `VITE_API_URL=http://your-server:port/api`.
 
----
-
-## 5. Build for production
+## Building
 
 ```bash
-# Frontend -> dist/ folder
-npm run build
+npm run build          # frontend, output in dist/
 
-# Backend -> server/dist/ folder
 cd server
-npm run build
+npm run build          # backend, output in server/dist/
 npm start
 ```
 
-Other useful commands:
+Other scripts: `npm run lint` in the root, `npm run typecheck` in `server`.
 
-| Command | Where | What it does |
-|---|---|---|
-| `npm run lint` | root | Lints the frontend code |
-| `npm run typecheck` | `server/` | Checks the TypeScript types |
-| `npm run create-user -- user "Name" password [--admin]` | `server/` | Creates a user with a hashed password |
-| `npm run hash-passwords` | `server/` | Hashes any passwords still stored in plain text |
+## Roles
 
-In production, serve everything over **HTTPS**: without it, the password travels unencrypted over the
-network at login.
+Administrators can add, edit and delete everything (patients, doctors, hospitals, departments, units,
+shifts, users and generated reports). Normal users can look at the lists and reports, attend patients and
+generate reports. This is checked in the backend, not only by hiding buttons.
 
----
+An admin can't delete their own account or change their own role, and there always has to be at least one
+admin left. If someone's account is deleted or their role changes, it takes effect right away.
 
-## 6. Roles and permissions
+## Validations
 
-| Action | Administrator | User |
-|---|:-:|:-:|
-| View lists and all reports | ✔ | ✔ |
-| Attend patients / record causes | ✔ | ✔ |
-| Generate reports (informes) | ✔ | ✔ |
-| Add, edit, and delete (patients, doctors, hospitals, departments, units, shifts) | ✔ | ✘ |
-| Delete generated reports (from report 5) | ✔ | ✘ |
-| Manage users | ✔ | ✘ |
+The forms don't let you type characters that aren't allowed, and the backend checks everything again.
 
-This is enforced **on the server** (not just by hiding buttons). User-management safeguards: an
-administrator **cannot delete their own account or remove their own role**, and at least one administrator
-must always remain. If a user is deleted or has their role changed, the change takes effect immediately.
+- Names of people: letters, spaces and a few signs (' . -), no numbers, 3 to 60 characters
+- Phone: digits only, 7 or 8
+- Years of experience: whole number from 0 to 60
+- Patients assigned to a shift: whole number from 1 to 100 (attended patients start at 0)
+- Birth date: a real date, not in the future, and the patient has to be between 16 and 120 years old
+- Usernames: letters, numbers and . - _, 3 to 30 characters. Passwords: 6 to 72 characters
 
----
+Other rules come from the assignment: names of hospitals, departments and units can't repeat, a unit can't
+have more than 10 doctors, a shift can only go to a doctor from its own unit, and deleting a shift deletes
+its reports.
 
-## 7. Validation rules and limits
+The limits are in `src/utils/validaciones.js` and `server/src/utils/validators.ts`. If you change one,
+change the other.
 
-Validated in the form (disallowed characters cannot be typed) and again on the server.
+## Reports
 
-| Field | Rule |
-|---|---|
-| Person names (doctor, patient, user) | Letters, spaces, `'`, `.` and `-` only · 3 to 60 characters · **no numbers or symbols** |
-| Hospital / department / unit | Letters, numbers, and basic punctuation · up to 80 / 60 / 60 characters |
-| Location · Address · Cause | Letters, numbers, and basic punctuation · up to 80 · 100 · 100 characters |
-| Phone number | **Digits only**, 7 or 8 digits |
-| Specialty | Letters and spaces only · 3 to 50 characters |
-| License no. / Medical record no. | Letters, numbers, and hyphen · up to 20 characters |
-| Years of experience | **Integer** between 0 and 60 |
-| Patients assigned to a shift | **Integer** between 1 and 100 (attended patients start at 0 and increase as patients are attended) |
-| Shift number | Integer between 1 and 99 |
-| Discharges / admissions of a report | Integer between 0 and 100 |
-| Date of birth | Real date, **not in the future**, age between **16 and 120 years** |
-| Username (login) | Letters, numbers, `.`, `-`, `_` · 3 to 30 characters |
-| Password | 6 to 72 characters |
+They are in the "Reportes" menu and refresh by themselves when you change the Hospital, Department, Unit or
+Shift filters.
 
-Business rules (also enforced in the database): shift/unit/department/hospital names cannot be duplicated,
-no unit may have more than 10 doctors, and the doctor of a shift must belong to the shift's unit. Deleting a
-shift also deletes all of its reports.
+1. Patient list
+2. Doctor list
+3. Summary by hospital
+4. Hospitals with more than 100 patients (top 5)
+5. Report during consultations
+6. Patients not attended
+7. Process summary
+8. Units that have to review shifts (any shift under 80%)
+9. Successful consultations
 
-The limits are defined in one place per layer: `src/utils/validaciones.js` (frontend) and
-`server/src/utils/validators.ts` (backend). If you change one, change the other.
+Attending patients and generating a report are in the "Generar" menu.
 
----
+## If something fails
 
-## 8. Reports
+- `password authentication failed` when the backend starts: the `PGUSER` or `PGPASSWORD` in `server/.env`
+  are wrong, or the `.env` was overwritten with the example one.
+- `database "Gestion-Hospitalaria" does not exist`: the database wasn't created, or `PGDATABASE` has a
+  different name.
+- Login always says the user or password is wrong: that user isn't in the `Usuario` table.
+- "Demasiados intentos fallidos": 5 wrong logins in a row block that user for 15 minutes. Wait, or restart
+  the backend.
+- CORS error in the browser: `CORS_ORIGIN` doesn't match the address you opened the frontend from.
+- The app sends you back to the login by itself: the session expired or the account was deleted.
 
-**Reports** menu (they refresh automatically when you change the Hospital → Department → Unit → Shift
-filters):
+## Authors
 
-1. Patient list · 2. Doctor list · 3. Summary by hospital · 4. Hospitals with more than 100 patients (max. 5) ·
-5. Report during consultations · 6. Patients not attended · 7. Process summary ·
-8. Units that must review shifts (any shift below 80 %) · 9. Successful consultations summary.
-
-**Generate** menu: *Attend patient* and *Generate report*.
-
----
-
-## 9. Troubleshooting
-
-| Symptom | Likely cause |
-|---|---|
-| `password authentication failed` when starting the backend | Wrong `PGUSER` / `PGPASSWORD` in `server/.env` |
-| `database "Gestion-Hospitalaria" does not exist` | The database was not created (step 2.1) or `PGDATABASE` does not match |
-| Login always says "Usuario o contraseña incorrectos" | The user does not exist in the `Usuario` table (step 2.4) |
-| "Demasiados intentos fallidos" (too many failed attempts) | 5 failed logins in a row: wait 15 minutes or restart the backend |
-| CORS error in the browser console | `CORS_ORIGIN` does not match the frontend URL |
-| The screen sends you back to the login by itself | The session expired (`JWT_EXPIRES_IN`) or the account was deleted |
-
----
-
-## 10. Developers
-
-- Alexandro Valdés Piñeda
-- Xavier Ramírez Hernández
-- Kevin de la Cruz Pérez
-- Javier Fuentes
+Alexandro Valdés Piñeda, Xavier Ramírez Hernández, Kevin de la Cruz Pérez and Javier Fuentes.

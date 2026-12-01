@@ -2,10 +2,6 @@ import 'dotenv/config'
 import { closePool, query } from '../config/db'
 import { hashPassword } from '../services/auth.service'
 
-/**
- * Crea un usuario con la contrasena ya cifrada (bcrypt).
- * Uso: npm run create-user -- <usuario> "<Nombre completo>" <contrasena> [--admin]
- */
 async function main(): Promise<void> {
   const args = process.argv.slice(2)
   const admin = args.includes('--admin')

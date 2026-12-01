@@ -41,7 +41,6 @@ function App() {
           <Route path="/inicio" element={<HomePage />} />
           <Route path="/acerca" element={<AcercaPage />} />
 
-          {/* Listados (todos los usuarios) */}
           <Route path="/pacientes" element={<PacientesPage />} />
           <Route path="/doctores" element={<DoctoresPage />} />
           <Route path="/hospitales" element={<HospitalesPage />} />
@@ -49,7 +48,6 @@ function App() {
           <Route path="/unidades" element={<UnidadesPage />} />
           <Route path="/turnos" element={<TurnosPage />} />
 
-          {/* Agregar y editar (solo administrador) */}
           <Route element={<AdminRoute />}>
             <Route path="/pacientes/nuevo" element={<PacienteFormPage />} />
             <Route path="/pacientes/:codunidad/:numhistclinica/editar" element={<PacienteFormPage />} />
@@ -68,11 +66,9 @@ function App() {
             <Route path="/turnos/:codunidad/:numturno/editar" element={<TurnoFormPage />} />
           </Route>
 
-          {/* Generar */}
           <Route path="/consultas" element={<ConsultasPage />} />
           <Route path="/informes/generar" element={<GenerarInformePage />} />
 
-          {/* Reportes */}
           <Route path="/reportes/pacientes" element={<PacientesReportePage />} />
           <Route path="/reportes/medicos" element={<MedicosReportePage />} />
           <Route path="/reportes/hospitales" element={<ResumenHospitalesPage />} />
@@ -83,7 +79,6 @@ function App() {
           <Route path="/reportes/revisar-turnos" element={<RevisarTurnosPage />} />
           <Route path="/reportes/consultas-exitosas" element={<ConsultasExitosasPage />} />
 
-          {/* Rutas antiguas */}
           <Route path="/informes" element={<Navigate to="/reportes/informes" replace />} />
           <Route path="/resumen-proceso" element={<Navigate to="/reportes/resumen-proceso" replace />} />
         </Route>

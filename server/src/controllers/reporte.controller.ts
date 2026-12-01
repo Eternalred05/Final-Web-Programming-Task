@@ -3,7 +3,6 @@ import { z } from 'zod'
 import * as reportes from '../services/reporte.service'
 import { HttpError } from '../utils/httpError'
 
-// Un parametro vacio ("") significa "Todos", igual que en los combos de la app Java
 const opcional = z.preprocess(
   (value) => (value === '' || value === undefined ? undefined : value),
   z.coerce.number().int().positive().optional(),

@@ -4,7 +4,6 @@ import ReportePanel, { CabeceraUnidad } from '../../components/reportes/ReporteP
 import { useReporte } from '../../hooks/useReporte'
 import { agrupar } from '../../utils/format'
 
-// Reporte 6: pacientes que no fueron atendidos
 export default function NoAtendidosPage() {
   const [filtro, setFiltro] = useState(FILTRO_VACIO)
   const [turnoMostrado, setTurnoMostrado] = useState('')

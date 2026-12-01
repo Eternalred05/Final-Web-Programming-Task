@@ -4,7 +4,6 @@ import ReportePanel, { CabeceraUnidad } from '../../components/reportes/ReporteP
 import { useReporte } from '../../hooks/useReporte'
 import { agrupar } from '../../utils/format'
 
-// Reporte 9: resumen de consultas exitosas (unidades que NO tienen que revisar turnos)
 export default function ConsultasExitosasPage() {
   const [filtro, setFiltro] = useState(FILTRO_VACIO)
   const { datos, cargando, error, generar } = useReporte('consultas-exitosas')

@@ -9,10 +9,6 @@ const ENDPOINTS = {
   doctores: '/doctores',
 }
 
-/**
- * Carga listas de catalogo para combos. Uso: useCatalogos(['hospitales', 'unidades'])
- * Devuelve { hospitales, unidades, ..., cargando, error }.
- */
 export function useCatalogos(nombres) {
   const clave = nombres.join(',')
   const [datos, setDatos] = useState({})

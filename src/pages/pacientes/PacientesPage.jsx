@@ -38,7 +38,6 @@ export default function PacientesPage() {
     return u ? u.nombreunidad : `Unidad #${codunidad ?? '?'}`
   }
 
-  // Formatea YYYY-MM-DD sin problemas de timezone
   const formatearFecha = (fecha) => {
     if (!fecha) return '-'
     const iso = typeof fecha === 'string' ? fecha : fecha.toISOString()

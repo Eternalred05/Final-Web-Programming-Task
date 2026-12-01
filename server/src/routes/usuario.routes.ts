@@ -10,7 +10,6 @@ import { requireAdmin } from '../middleware/auth'
 
 export const usuarioRouter = Router()
 
-// Toda la gestion de usuarios es solo para administradores
 usuarioRouter.use(requireAdmin)
 usuarioRouter.get('/', getUsuarios)
 usuarioRouter.get('/:id', getUsuario)

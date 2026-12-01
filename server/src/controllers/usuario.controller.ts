@@ -22,7 +22,6 @@ const crearSchema = z.object({
 const editarSchema = z.object({
   nombre: nombrePersona('El nombre'),
   admin: z.boolean({ error: 'El rol es obligatorio' }),
-  // Vacia o ausente = no cambiar la contrasena
   contrasena: z.preprocess((v) => (v === '' ? undefined : v), contrasenaNueva().optional()),
 })
 

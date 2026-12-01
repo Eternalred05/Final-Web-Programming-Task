@@ -23,7 +23,6 @@ const atendidosNoSuperanAsignados = {
   path: ['pacientesatend'],
 }
 
-// En zod 4 no se puede usar .pick() sobre un esquema con .refine(): se parte del esquema base
 const turnoSchema = turnoBaseSchema.refine(
   (data) => data.pacientesatend <= data.cantpacientes,
   atendidosNoSuperanAsignados,

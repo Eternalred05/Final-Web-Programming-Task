@@ -2,10 +2,6 @@ import 'dotenv/config'
 import { closePool, query } from '../config/db'
 import { esHashBcrypt, hashPassword } from '../services/auth.service'
 
-/**
- * Convierte a bcrypt todas las contrasenas que aun esten en texto plano en la
- * tabla usuario. Es seguro ejecutarlo varias veces: los hashes ya existentes se omiten.
- */
 async function main(): Promise<void> {
   const { rows } = await query<{ idusuario: number; usuario: string; contrasena: string }>(
     'SELECT idusuario, usuario, contrasena FROM usuario',

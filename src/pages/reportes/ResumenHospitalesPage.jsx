@@ -1,7 +1,6 @@
 import ReportePanel from '../../components/reportes/ReportePanel'
 import { useReporte } from '../../hooks/useReporte'
 
-// Reporte 3: resumen por hospitales
 export default function ResumenHospitalesPage() {
   const { datos, cargando, error, generar } = useReporte('resumen-hospitales')
 

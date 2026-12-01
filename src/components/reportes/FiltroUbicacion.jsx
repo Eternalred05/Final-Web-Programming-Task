@@ -2,11 +2,6 @@ import { useCatalogos } from '../../hooks/useCatalogos'
 
 export const FILTRO_VACIO = { hospital: '', dpt: '', unidad: '', turno: '' }
 
-/**
- * Combos en cascada Hospital -> Departamento -> Unidad (-> Turno), con la opcion
- * "Todos" en cada nivel, igual que las pantallas de reportes de la app Java.
- * `value` y `onChange` manejan { hospital, dpt, unidad, turno } (strings; '' = todos).
- */
 export default function FiltroUbicacion({ value, onChange, conTurno = false }) {
   const { hospitales = [], departamentos = [], unidades = [], turnos = [], cargando, error } =
     useCatalogos(conTurno ? ['hospitales', 'departamentos', 'unidades', 'turnos'] : ['hospitales', 'departamentos', 'unidades'])
@@ -27,7 +22,6 @@ export default function FiltroUbicacion({ value, onChange, conTurno = false }) {
 
   const cambiar = (campo) => (event) => {
     const nuevo = { ...value, [campo]: event.target.value }
-    // Al cambiar un nivel se reinician los niveles inferiores
     if (campo === 'hospital') Object.assign(nuevo, { dpt: '', unidad: '', turno: '' })
     if (campo === 'dpt') Object.assign(nuevo, { unidad: '', turno: '' })
     if (campo === 'unidad') nuevo.turno = ''

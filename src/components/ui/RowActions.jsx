@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 
-// Botones Editar / Eliminar de una fila. Solo los ve el administrador.
 export default function RowActions({ editTo, onDelete, disabled = false, tituloEliminar }) {
   const { isAdmin } = useAuth()
 

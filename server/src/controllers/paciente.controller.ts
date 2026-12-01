@@ -98,8 +98,6 @@ export async function updatePacienteController(req: Request, res: Response): Pro
       nombrepac: true,
       direccion: true,
       nacimiento: true,
-      atendido: true,
-      causa: true,
     })
     .safeParse(req.body)
 
@@ -111,16 +109,12 @@ export async function updatePacienteController(req: Request, res: Response): Pro
     throw new HttpError(400, 'Datos invalidos', parsedBody.error.flatten().fieldErrors)
   }
 
-  const causaFinal = parsedBody.data.atendido ? null : (parsedBody.data.causa ?? null)
-
   const paciente = await updatePaciente(
     parsedParams.data.codunidad,
     parsedParams.data.numhistclinica,
     parsedBody.data.nombrepac,
     parsedBody.data.direccion,
     parsedBody.data.nacimiento,
-    parsedBody.data.atendido,
-    causaFinal,
   )
 
   if (!paciente) {

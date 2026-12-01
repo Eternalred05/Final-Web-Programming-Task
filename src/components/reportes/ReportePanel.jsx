@@ -1,10 +1,5 @@
 import { useEffect, useRef } from 'react'
 
-/**
- * Estructura comun de las pantallas de reporte: titulo, filtros y resultados.
- * No hay boton "Generar": el reporte se genera al abrir la pantalla y se vuelve a
- * generar solo cada vez que se cambia un filtro.
- */
 export default function ReportePanel({
   titulo,
   subtitulo,
@@ -47,7 +42,6 @@ export default function ReportePanel({
   )
 }
 
-// Cabecera "hospital / departamento / unidad (/ turno)" de cada bloque del reporte
 export function CabeceraUnidad({ hospital, departamento, unidad, turno, extra }) {
   return (
     <div className="report-head">

@@ -37,9 +37,6 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
   }
 
   try {
-    // El rol y la existencia de la cuenta se toman de la BD en cada peticion: si un
-    // administrador elimina o cambia a un usuario, el cambio aplica de inmediato
-    // y no cuando caduque su token.
     const { rows } = await query<{ nombre: string; usuario: string; admin: boolean }>(
       'SELECT nombre, usuario, admin FROM usuario WHERE idusuario = $1',
       [Number(payload.sub)],

@@ -33,7 +33,6 @@ export default function DepartamentosPage() {
     fetchData()
   }, [fetchData])
 
-  // Mapa codhospital -> nombrehosp
   const nombreHospital = (codhospital) => {
     const h = hospitales.find((hosp) => hosp.codhospital === codhospital)
     return h ? h.nombrehosp : `Hospital #${codhospital ?? '?'}`

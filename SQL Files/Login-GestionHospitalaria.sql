@@ -7,10 +7,8 @@ CREATE TABLE Usuario (
     CONSTRAINT pk_usuario PRIMARY KEY (idUsuario)
 );
 
--- Insertar un usuario administrador de prueba (cámbialo luego)
 INSERT INTO Usuario (nombre, usuario, contrasena, admin)
 VALUES ('Alexandro', 'alex', '150905', TRUE);
 
--- Insertar un usuario normal de prueba
 INSERT INTO Usuario (nombre, usuario, contrasena, admin)
 VALUES ('Juan Médico General', 'Juan', '123', FALSE);

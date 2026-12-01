@@ -5,9 +5,6 @@ import api from '../../services/api'
 import { mensajeError } from '../../utils/format'
 import { LIMITES, primerError, soloDigitos, validarEntero } from '../../utils/validaciones'
 
-// Equivalente a GenInforme.java: se elige unidad y turno, se calculan los datos y,
-// tras indicar altas y admitidos, se genera el informe.
-// (Altas y admitidos se introducen a mano, igual que en la app Java.)
 export default function GenerarInformePage() {
   const { unidades = [], turnos = [], cargando, error: errorCarga } = useCatalogos(['unidades', 'turnos'])
   const [codunidad, setCodunidad] = useState('')

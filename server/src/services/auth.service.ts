@@ -21,8 +21,6 @@ export interface LoginResult {
 const BCRYPT_ROUNDS = 10
 const BCRYPT_REGEX = /^\$2[aby]\$\d{2}\$/
 
-// Hash de relleno: se compara cuando el usuario no existe para que el tiempo de
-// respuesta no revele si el usuario es valido o no.
 const DUMMY_HASH = bcrypt.hashSync('contrasena-de-relleno', BCRYPT_ROUNDS)
 
 export function esHashBcrypt(valor: string): boolean {
@@ -62,8 +60,6 @@ export async function login(
   if (esHashBcrypt(row.contrasena)) {
     valida = await bcrypt.compare(contrasena, row.contrasena)
   } else {
-    // Cuenta antigua con la contrasena en texto plano: se valida y se migra a bcrypt
-    // en el momento, de modo que nunca vuelve a quedar guardada en claro.
     valida = igualesEnTiempoConstante(contrasena, row.contrasena)
 
     if (valida) {

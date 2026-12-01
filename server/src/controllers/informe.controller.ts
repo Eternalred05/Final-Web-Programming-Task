@@ -126,7 +126,6 @@ export async function deleteInformeController(req: Request, res: Response): Prom
   res.status(204).send()
 }
 
-
 const calcularSchema = z.object({
   codunidad: z.coerce.number().int().positive('La unidad es obligatoria'),
   numturno: z.coerce.number().int().positive('El turno es obligatorio'),

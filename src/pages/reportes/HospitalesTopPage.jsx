@@ -1,7 +1,6 @@
 import ReportePanel from '../../components/reportes/ReportePanel'
 import { useReporte } from '../../hooks/useReporte'
 
-// Reporte 4: hospitales con mas de 100 pacientes (maximo 5)
 export default function HospitalesTopPage() {
   const { datos, cargando, error, generar } = useReporte('hospitales-top')
 

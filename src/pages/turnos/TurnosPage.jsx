@@ -46,14 +46,12 @@ export default function TurnosPage() {
     return d ? d.nombremed : `Médico #${codmedico ?? '?'}`
   }
 
-  // Al eliminar un turno se eliminan tambien todos sus informes (regla del enunciado)
   const handleDelete = async (turno) => {
     let informes = 0
     try {
       const { data } = await api.get('/informes')
       informes = data.filter((i) => i.codunidad === turno.codunidad && i.numturno === turno.numturno).length
     } catch {
-      // si falla el conteo, el servidor igualmente aplica el borrado en cascada
     }
     const aviso = informes > 0 ? ` Se eliminarán también sus ${informes} informe(s).` : ''
     if (!window.confirm(`¿Eliminar el turno ${turno.numturno} de la unidad ${nombreUnidad(turno.codunidad)}?${aviso}`)) return

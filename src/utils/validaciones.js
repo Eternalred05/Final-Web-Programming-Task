@@ -75,7 +75,6 @@ export function validarCodigo(v, campo, { min, max }) {
   return ''
 }
 
-/** Entero estricto dentro de un rango (no admite decimales ni vacio). */
 export function validarEntero(v, campo, { min, max }) {
   const texto = String(v ?? '').trim()
   if (texto === '') return `Debe completar ${campo.toLowerCase()}`

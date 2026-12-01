@@ -38,12 +38,10 @@ export async function updatePaciente(
   nombrepac: string,
   direccion: string,
   nacimiento: string,
-  atendido: boolean,
-  causa: string | null,
 ): Promise<Paciente | null> {
   const { rows } = await query<Paciente>(
-    'UPDATE paciente SET nombrepac = $1, direccion = $2, nacimiento = $3, atendido = $4, causa = $5 WHERE codunidad = $6 AND numhistclinica = $7 RETURNING codunidad, numhistclinica, nombrepac, direccion, nacimiento, atendido, causa',
-    [nombrepac, direccion, nacimiento, atendido, causa, codunidad, numhistclinica],
+    'UPDATE paciente SET nombrepac = $1, direccion = $2, nacimiento = $3 WHERE codunidad = $4 AND numhistclinica = $5 RETURNING codunidad, numhistclinica, nombrepac, direccion, nacimiento, atendido, causa',
+    [nombrepac, direccion, nacimiento, codunidad, numhistclinica],
   )
   return rows[0] ?? null
 }

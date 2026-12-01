@@ -14,7 +14,6 @@ function limpiarVencidos(ahora: number): void {
   }
 }
 
-/** Segundos que faltan para poder reintentar (0 si no esta bloqueado). */
 export function segundosBloqueado(clave: string): number {
   const ahora = Date.now()
   limpiarVencidos(ahora)

@@ -17,7 +17,6 @@ const aPublico = (r: UsuarioRow): UsuarioPublico => ({
   admin: r.admin,
 })
 
-// Nunca se selecciona la columna contrasena: ni el hash sale de la base de datos
 const COLUMNAS = 'idusuario, nombre, usuario, admin'
 
 export async function listarUsuarios(): Promise<UsuarioPublico[]> {

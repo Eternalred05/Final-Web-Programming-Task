@@ -12,7 +12,6 @@ import {
 
 export const informeRouter = Router()
 
-// Generar informes lo puede hacer cualquier usuario autenticado (igual que en la app Java)
 informeRouter.get('/calcular', calcularInformeController)
 informeRouter.post('/generar', generarInformeController)
 

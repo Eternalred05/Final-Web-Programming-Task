@@ -7,8 +7,6 @@ import { LIMITES, primerError, soloDigitos, validarEntero } from '../../utils/va
 
 const VACIO = { codunidad: '', numturno: '', cantpacientes: '', pacientesatend: 0, codmedico: '' }
 
-// Igual que en la app Java: al crear un turno los pacientes atendidos empiezan en 0
-// (solo se incrementan al atender pacientes); aqui solo se indican los pacientes a asignar.
 export default function TurnoFormPage() {
   const navigate = useNavigate()
   const { codunidad: codunidadParam, numturno: numturnoParam } = useParams()
@@ -34,7 +32,6 @@ export default function TurnoFormPage() {
       .catch((err) => setError(err.response?.data?.error || 'No se pudo cargar el turno'))
   }, [isEdit, codunidadParam, numturnoParam])
 
-  // El medico debe ser de la unidad elegida (como en Java)
   const doctoresDeUnidad = doctores.filter((d) => String(d.codunidad) === String(form.codunidad))
 
   const handleSubmit = async (event) => {

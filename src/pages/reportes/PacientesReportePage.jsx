@@ -4,7 +4,6 @@ import ReportePanel, { CabeceraUnidad } from '../../components/reportes/ReporteP
 import { useReporte } from '../../hooks/useReporte'
 import { agrupar, formatearFecha } from '../../utils/format'
 
-// Reporte 1: listado de pacientes (alfabetico dentro de cada unidad)
 export default function PacientesReportePage() {
   const [filtro, setFiltro] = useState(FILTRO_VACIO)
   const { datos, cargando, error, generar } = useReporte('pacientes')

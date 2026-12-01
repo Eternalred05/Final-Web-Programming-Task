@@ -7,7 +7,6 @@ import { useReporte } from '../../hooks/useReporte'
 import api from '../../services/api'
 import { agrupar, formatearFecha, mensajeError } from '../../utils/format'
 
-// Reporte 5: informe durante las consultas (datos de los informes generados)
 export default function InformeConsultasPage() {
   const { isAdmin } = useAuth()
   const [filtro, setFiltro] = useState(FILTRO_VACIO)

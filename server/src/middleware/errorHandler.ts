@@ -3,7 +3,6 @@ import { ZodError, z } from 'zod'
 import { mapDbError } from '../utils/dbError'
 import { HttpError } from '../utils/httpError'
 
-/** Si el error trae detalles por campo, el mensaje principal es el primero (mas util al usuario). */
 function mensajeConDetalle(mensaje: string, detalles: unknown): string {
   if (mensaje !== 'Datos invalidos' || typeof detalles !== 'object' || detalles === null) {
     return mensaje
@@ -58,6 +57,11 @@ export function errorHandler(
 
   if (error instanceof SyntaxError && 'status' in error && error.status === 400) {
     res.status(400).json({ error: 'JSON invalido' })
+    return
+  }
+
+  if (typeof error === 'object' && error !== null && 'type' in error && error.type === 'entity.too.large') {
+    res.status(413).json({ error: 'La solicitud es demasiado grande' })
     return
   }
 

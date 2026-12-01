@@ -13,7 +13,6 @@ api.interceptors.request.use((config) => {
   return config
 })
 
-// Si el token expira o es invalido el servidor responde 401: se cierra la sesion local
 api.interceptors.response.use(
   (response) => response,
   (error) => {

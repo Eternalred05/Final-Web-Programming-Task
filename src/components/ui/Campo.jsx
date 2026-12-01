@@ -1,5 +1,3 @@
-// Campo de formulario con etiqueta y texto de ayuda opcional.
-// as="select" para listas desplegables; el resto de props va al input/select.
 export default function Campo({ id, label, ayuda, as = 'input', children, ...props }) {
   return (
     <div className="form-field">

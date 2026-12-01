@@ -37,7 +37,6 @@ const menus = [
   },
 ]
 
-// La gestion de usuarios solo la ve el administrador
 const conUsuarios = (menu, admin) =>
   menu.label === 'Gestión' && admin
     ? { ...menu, items: [...menu.items, { to: '/usuarios', label: 'Usuarios' }] }
@@ -61,8 +60,6 @@ function NavMenu({ menu }) {
         type="button"
         className={`app-nav-link app-nav-trigger${activo ? ' active' : ''}`}
         aria-expanded={open}
-        // Con raton el menu ya esta abierto por el hover: el clic lo mantiene abierto.
-        // En pantallas tactiles (sin hover) el toque lo abre y el siguiente lo cierra.
         onClick={() => setFijado((v) => (hover ? true : !v))}
       >
         {menu.label} ▾

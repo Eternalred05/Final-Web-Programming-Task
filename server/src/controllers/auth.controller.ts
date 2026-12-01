@@ -5,7 +5,6 @@ import { limpiarFallos, registrarFallo, segundosBloqueado } from '../utils/login
 
 const loginSchema = z.object({
   usuario: z.string().trim().min(1, 'El usuario es obligatorio').max(50),
-  // bcrypt solo usa los primeros 72 bytes: se limita para no aceptar entradas enormes
   contrasena: z.string().min(1, 'La contrasena es obligatoria').max(72),
 })
 

@@ -17,7 +17,6 @@ export async function getTurnoById(codunidad: number, numturno: number): Promise
   return rows[0] ?? null
 }
 
-// Un turno solo puede asignarse a un médico de su misma unidad (cada médico pertenece a una unidad)
 async function validarMedicoDeUnidad(codunidad: number, codmedico: number): Promise<void> {
   const { rows } = await query<{ codunidad: number }>(
     'SELECT codunidad FROM doctor WHERE codmedico = $1',

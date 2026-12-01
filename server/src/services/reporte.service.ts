@@ -1,5 +1,21 @@
 import { query } from '../config/db'
 
+const collator = new Intl.Collator('es', { sensitivity: 'base', numeric: true })
+
+function ordenarEs<T extends Record<string, unknown>>(filas: T[], claves: (keyof T)[]): T[] {
+  return [...filas].sort((a, b) => {
+    for (const clave of claves) {
+      const diferencia = collator.compare(String(a[clave] ?? ''), String(b[clave] ?? ''))
+
+      if (diferencia !== 0) {
+        return diferencia
+      }
+    }
+
+    return 0
+  })
+}
+
 export interface Filtro {
   hospital?: number
   dpt?: number
@@ -7,11 +23,6 @@ export interface Filtro {
   turno?: number
 }
 
-/**
- * Construye el WHERE opcional por hospital / departamento / unidad (y turno).
- * Requiere los alias h (hospital), d (departamento), u (unidad) y, para el
- * turno, t (turno). Equivale a los "Todos ..." de la app Java.
- */
 function filtros(f: Filtro, usaTurno = false): { sql: string; params: unknown[] } {
   const params: unknown[] = []
   let sql = ''
@@ -39,7 +50,6 @@ function filtros(f: Filtro, usaTurno = false): { sql: string; params: unknown[] 
   return { sql, params }
 }
 
-/* 1. Listado de pacientes (alfabetico dentro de cada unidad) */
 export async function listadoPacientes(f: Filtro) {
   const w = filtros(f)
   const { rows } = await query(
@@ -53,10 +63,9 @@ export async function listadoPacientes(f: Filtro) {
      ORDER BY h.nombrehosp, d.nombredpt, u.nombreunidad, p.nombrepac`,
     w.params,
   )
-  return rows
+  return ordenarEs(rows, ['hospital', 'departamento', 'unidad', 'nombrepac'])
 }
 
-/* 2. Listado de medicos */
 export async function listadoMedicos(f: Filtro) {
   const w = filtros(f)
   const { rows } = await query(
@@ -71,10 +80,9 @@ export async function listadoMedicos(f: Filtro) {
      ORDER BY h.nombrehosp, d.nombredpt, u.nombreunidad, m.nombremed`,
     w.params,
   )
-  return rows
+  return ordenarEs(rows, ['hospital', 'departamento', 'unidad', 'nombremed'])
 }
 
-/* 3. Resumen por hospitales */
 export async function resumenHospitales() {
   const { rows } = await query(
     `SELECT h.codhospital, h.nombrehosp,
@@ -90,10 +98,9 @@ export async function resumenHospitales() {
      FROM hospital h
      ORDER BY h.nombrehosp`,
   )
-  return rows
+  return ordenarEs(rows, ['nombrehosp'])
 }
 
-/* 4. Hospitales con mas de 100 pacientes (maximo 5) */
 export async function hospitalesConMasPacientes() {
   const { rows } = await query(
     `SELECT h.codhospital, h.nombrehosp, COUNT(p.numhistclinica) AS pacientes
@@ -109,7 +116,6 @@ export async function hospitalesConMasPacientes() {
   return rows
 }
 
-/* 5. Informe durante las consultas */
 export async function informeDuranteConsultas(f: Filtro) {
   const w = filtros(f, true)
   const { rows } = await query(
@@ -133,7 +139,6 @@ export async function informeDuranteConsultas(f: Filtro) {
   return rows
 }
 
-/* 6. Pacientes que no fueron atendidos (unidades sin pendientes salen con total 0) */
 export async function pacientesNoAtendidos(f: Filtro) {
   const w = filtros(f)
   const { rows } = await query(
@@ -147,14 +152,9 @@ export async function pacientesNoAtendidos(f: Filtro) {
      ORDER BY h.nombrehosp, d.nombredpt, u.nombreunidad, p.nombrepac`,
     w.params,
   )
-  return rows
+  return ordenarEs(rows, ['hospital', 'departamento', 'unidad', 'nombrepac'])
 }
 
-/*
- * 7. Resumen del proceso.
- * Cada causa de no atencion cae en UNA sola categoria (el Java usaba NOT ILIKE ANY,
- * que contaba como "otras causas" casi cualquier causa).
- */
 export async function resumenProceso(f: Filtro) {
   const w = filtros(f, true)
   const { rows } = await query(
@@ -212,7 +212,6 @@ export async function resumenProceso(f: Filtro) {
   return rows
 }
 
-/* 8. Unidades que deben revisar turnos (algun turno con menos del 80% atendido) */
 export async function unidadesRevisarTurnos(f: Filtro) {
   const w = filtros(f)
   const { rows } = await query(
@@ -243,7 +242,6 @@ export async function unidadesRevisarTurnos(f: Filtro) {
   return rows
 }
 
-/* 9. Resumen de consultas exitosas (unidades donde TODOS los turnos llegaron al 80%) */
 export async function consultasExitosas(f: Filtro) {
   const w = filtros(f)
   const { rows } = await query(

@@ -1,10 +1,6 @@
 import { useCallback, useRef, useState } from 'react'
 import api from '../services/api'
 
-/**
- * Llama a /reportes/<ruta> con los filtros indicados.
- * datos === null significa "aun no se ha generado"; [] significa "sin resultados".
- */
 export function useReporte(ruta) {
   const [datos, setDatos] = useState(null)
   const [cargando, setCargando] = useState(false)

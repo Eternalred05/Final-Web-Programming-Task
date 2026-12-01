@@ -66,8 +66,6 @@ export async function deleteInforme(codunidad: number, numinforme: number): Prom
   return rows.length > 0
 }
 
-/* ---------- Generar informe (equivalente a GenInforme.java) ---------- */
-
 export interface DatosInforme {
   pacientesInicio: number
   atendidosTurno: number
@@ -80,11 +78,6 @@ export interface DatosInforme {
 
 type Queryable = Pick<PoolClient, 'query'>
 
-/**
- * Calcula los datos del proximo informe de una unidad/turno.
- * `lock` bloquea la fila del turno para que dos informes simultaneos no
- * calculen el mismo numero.
- */
 async function calcularDatosCon(
   db: Queryable,
   codunidad: number,
@@ -112,8 +105,6 @@ async function calcularDatosCon(
     [codunidad, numturno],
   )
 
-  // La PK de informe es (codunidad, numinforme): la numeracion es por UNIDAD,
-  // no por turno, o el segundo turno de una unidad chocaria con la clave primaria.
   const ultimo = await db.query<{ ultimo: number }>(
     'SELECT COALESCE(MAX(numinforme), 0)::int AS ultimo FROM informe WHERE codunidad = $1',
     [codunidad],
@@ -150,8 +141,6 @@ export async function generarInforme(
   try {
     await client.query('BEGIN')
 
-    // Los datos se recalculan en el servidor dentro de la transaccion: no se confia
-    // en los numeros que muestra el cliente.
     const datos = await calcularDatosCon(client, codunidad, numturno, true)
 
     if (datos.atendidosDesdeUltimo < 0) {
